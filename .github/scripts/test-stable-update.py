@@ -47,8 +47,15 @@ class PatchUpdateTests(unittest.TestCase):
             for name in ["tunnelblick-patches", "windows-msi", "release"]:
                 (root / name).mkdir()
             shutil.copytree(ROOT / "tunnelblick-patches", root / "tunnelblick-patches", dirs_exist_ok=True)
-            for name in ["README.md", "windows-msi/version.m4", "release/vars.example"]:
-                (root / name).write_text((ROOT / name).read_text().replace("2.7.8", "2.7.6"))
+            fixtures = {
+                "README.md": (r"openvpn-install-\d+\.\d+\.\d+-I001-xor", "openvpn-install-2.7.6-I001-xor"),
+                "windows-msi/version.m4": (r"define\(\[PACKAGE_VERSION\], \[[^]]+\]\)",
+                                           "define([PACKAGE_VERSION], [2.7.6-I001-xor])"),
+                "release/vars.example": (r"OPENVPN_CURRENT_VERSION:-[^}]+", "OPENVPN_CURRENT_VERSION:-2.7.6"),
+            }
+            for name, (pattern, replacement) in fixtures.items():
+                text = (ROOT / name).read_text()
+                (root / name).write_text(prepare.replace_once(text, pattern, replacement, name))
             (root / "src").mkdir()
             prepare.run("git", "clone", "--shared", str(ROOT / "src/openvpn"),
                         str(root / "src/openvpn"), cwd=root)
