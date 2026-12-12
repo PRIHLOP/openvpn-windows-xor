@@ -52,7 +52,7 @@ dnl So for the 2nd MSI build for OpenVPN 2.6.3 use 2.6.302
 define([PRODUCT_VERSION], [2.7.1001])
 
 dnl The MSI product code MUST change on each product release.
-define([PRODUCT_CODE], [{4EC53544-DC52-4127-9792-9E18C731A04A}])
+define([PRODUCT_CODE], [{81A5BBBA-72F1-4C35-82D4-2A2C9D0CCFCB}])
 
 dnl The MSI upgrade codes MUST persist for all versions of the same product line.
 dnl These are deliberately NOT the upstream OpenVPN, Inc. upgrade codes: this is an
